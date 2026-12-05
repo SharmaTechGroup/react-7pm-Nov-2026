@@ -1,13 +1,16 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { Link, Outlet, useParams } from "react-router-dom";
+import { useCookies } from "react-cookie";
+import { Link, Outlet, useNavigate, useParams } from "react-router-dom";
 
 
 export function FakestoreProducts(){
 
-    const [products, setProducts] = useState([{id:0, image:null}])
+    const [products, setProducts] = useState([{id:0, image:null}]);
+    const [cookies, setCookie, removeCookie] = useCookies(['uname']);
 
     let params = useParams();
+    let navigate = useNavigate();
 
     function LoadProducts(){
         axios.get(`https://fakestoreapi.com/products/category/${params.category}`)
@@ -16,13 +19,26 @@ export function FakestoreProducts(){
         })
     }
 
+    function handleSignout(){
+        removeCookie('uname');
+        navigate('/');
+    }
+
     useEffect(()=>{
-        LoadProducts();
+        if(cookies['uname']){
+            LoadProducts();
+        } else {
+            navigate('/login');
+        }
     },[])
 
     return(
         <div>
-            <h4>{params.category.toUpperCase()}</h4>
+            <div className="bi fs-4 mb-4 fw-bold bi-columns-gap">
+               <span className="mx-4"> {cookies['uname']} </span> <span>Dashboard</span>
+               <button onClick={handleSignout} className="mx-2">Signout</button>
+            </div>
+            <h4> {params.category.toUpperCase()}  </h4>
             <div className="row">
                 <div className="col">
                     <div className="d-flex flex-wrap">

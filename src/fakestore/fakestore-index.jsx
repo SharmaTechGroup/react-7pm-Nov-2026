@@ -14,6 +14,7 @@ export function FakestoreIndex(){
            
             <header className="bg-dark text-white p-2 text-center">
                 <div className="fs-1 fw-bold bi bi-bag-fill"> Fakestore</div>
+                <Link to="/" className="text-white mx-2">Home</Link> 
                 <Link to="/login" className="text-white">Login</Link>
             </header>
 

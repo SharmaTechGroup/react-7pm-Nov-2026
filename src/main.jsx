@@ -31,9 +31,12 @@ import { DataTransportDemo } from './components/data-transport-demo/data-transpo
 import { ShoppingIndex } from './dummy-shop/shopping-index.jsx'
 import { TutorialIndex } from './tutorial/tutorial-index.jsx'
 import { FakestoreIndex } from './fakestore/fakestore-index.jsx'
+import { CookiesProvider } from 'react-cookie'
 
 createRoot(document.getElementById('root')).render(
  
-    <FakestoreIndex />
+    <CookiesProvider>
+        <FakestoreIndex />
+    </CookiesProvider>
   
 )
