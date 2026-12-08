@@ -1,0 +1,10 @@
+{
+  "products": [
+    {
+      "title": "mobile",
+      "price": 12000,
+      "id": "jtpGthKXTHg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
