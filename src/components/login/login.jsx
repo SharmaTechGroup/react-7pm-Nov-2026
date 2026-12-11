@@ -1,6 +1,8 @@
+import { useCaptcha } from "../../hooks/use-captcha";
 import "./login.css";
 
 function Login(){
+    const code = useCaptcha();
     return(
          <div className="d-flex justify-content-center mt-3">
             <form className="form-container alert alert-dismissible alert-warning">
@@ -11,6 +13,8 @@ function Login(){
                 <dd><input type="text" className="form-control" /></dd>
                 <dt>Password</dt>
                 <dd><input type="password" className="form-control" /></dd>
+                <dt>Verify Code</dt>
+                <dd>{code}</dd>
              </dl>
              <button className="btn btn-warning w-100">Login</button>
          </form>

@@ -32,11 +32,13 @@ import { ShoppingIndex } from './dummy-shop/shopping-index.jsx'
 import { TutorialIndex } from './tutorial/tutorial-index.jsx'
 import { FakestoreIndex } from './fakestore/fakestore-index.jsx'
 import { CookiesProvider } from 'react-cookie'
+import { HookDemo } from './components/hook-demo.jsx'
+import { EffectDemo } from './components/effect-demo/effect-demo.jsx'
 
 createRoot(document.getElementById('root')).render(
  
     <CookiesProvider>
-        <FakestoreIndex />
+        <EffectDemo />
     </CookiesProvider>
   
 )
