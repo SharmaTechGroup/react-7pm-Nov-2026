@@ -38,7 +38,7 @@ import { EffectDemo } from './components/effect-demo/effect-demo.jsx'
 createRoot(document.getElementById('root')).render(
  
     <CookiesProvider>
-        <EffectDemo />
+        <HookDemo />
     </CookiesProvider>
   
 )

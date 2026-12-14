@@ -1,6 +1,6 @@
 import axios from "axios";
 import moment from "moment/moment";
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 
 export function Weather(){
 
@@ -36,6 +36,11 @@ export function Weather(){
         LoadWeatherData();
     },[cityName])
 
+    useLayoutEffect(()=>{
+        navigator.geolocation.getCurrentPosition((position)=>{
+            console.log(`Latitude : ${position.coords.latitude}\nLongitude=${position.coords.longitude}`);
+        })
+    },[])
 
     return(
         <div className="container-fluid d-flex justify-content-center align-items-center bg-secondary" style={{height:'100vh'}}>
