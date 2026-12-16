@@ -34,11 +34,12 @@ import { FakestoreIndex } from './fakestore/fakestore-index.jsx'
 import { CookiesProvider } from 'react-cookie'
 import { HookDemo } from './components/hook-demo.jsx'
 import { EffectDemo } from './components/effect-demo/effect-demo.jsx'
+import { ReducerDemo } from './components/reducer-demo/reducer-demo.jsx'
 
 createRoot(document.getElementById('root')).render(
  
     <CookiesProvider>
-        <HookDemo />
+        <ReducerDemo />
     </CookiesProvider>
   
 )
